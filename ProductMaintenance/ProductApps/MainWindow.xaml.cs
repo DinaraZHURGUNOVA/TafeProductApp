@@ -36,7 +36,9 @@ namespace ProductApps
                 totalPaymentTextBlock.Text = Convert.ToString(cProduct.TotalPayment);
                 decimal totalWithDelivery = cProduct.TotalPayment + 25m;
                 totalChargeTextBox.Text = totalWithDelivery.ToString("F2");
-                totalAfterWrapTextBlock.Text = (totalWithDelivery + 5m).ToString("F2");
+                decimal totalWithWrapping = totalWithDelivery + 5m;
+                totalAfterWrapTextBlock.Text = totalWithWrapping.ToString("F2");
+                totalAfterGstTextBlock.Text = (totalWithWrapping * 1.10m).ToString("F2");
             }
             catch (FormatException)
             {
@@ -51,6 +53,7 @@ namespace ProductApps
             quantityTextBox.Text = "";
             totalPaymentTextBlock.Text = "";
             totalChargeTextBox.Text = "";
+            totalAfterGstTextBlock.Text = "";
             totalAfterWrapTextBlock.Text = "";
         }
 
